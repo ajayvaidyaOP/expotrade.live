@@ -1,0 +1,14 @@
+# Temporary HTTP-only host block, enabled only during cert issuance.
+# Inspect `nginx -T` and make sure no existing site claims this server_name first.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name expotrade.live www.expotrade.live;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/letsencrypt;
+        default_type text/plain;
+        try_files $uri =404;
+    }
+    location / { return 404; }
+}

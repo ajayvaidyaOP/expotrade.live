@@ -69,7 +69,7 @@ function Hero() {
             Know your <span className="text-gradient">overseas selling price</span> before your container sails.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Expotrade Live gives fruit and vegetable exporters publisher-updated market rates for every country, in local currency, and an
+            ExpoTrade Live gives fruit and vegetable exporters publisher-updated market rates for every country, in local currency, and an
             India export costing tool for estimating product, preparation, freight and other shipment costs.
           </p>
 
@@ -274,7 +274,7 @@ function Features() {
     <section id="features" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
       <div className="container">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-400">Why Expotrade Live</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-400">Why ExpoTrade Live</p>
           <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Everything an exporter needs, <span className="text-gradient">in one green dashboard</span></h2>
           <p className="mt-4 text-muted-foreground sm:text-lg">
             Stop juggling WhatsApp rates and Excel sheets. One platform to organize sourcing costs, market rates and shipment estimates.
@@ -460,7 +460,7 @@ function CorridorBand() {
             Built for Indian fresh produce exporters
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-brand-100/90 sm:text-base">
-            Reefer containers, 4–5 day sea transit, daily wholesale auctions. Expotrade Live is purpose-built for how
+            Reefer containers, 4–5 day sea transit, daily wholesale auctions. ExpoTrade Live is purpose-built for how
             Indian fruits & vegetables actually reach Gulf markets.
           </p>
           <div className="mt-6 flex flex-wrap gap-2.5">
@@ -589,7 +589,7 @@ function PricingTeaser() {
 const FAQS = [
   {
     q: 'Are these overseas prices or Indian mandi prices?',
-    a: 'All selling prices on Expotrade Live are overseas wholesale market rates in the local currency of each country — published by our market team with source and timestamp. India is treated only as the sourcing/origin market in costing. We never present Indian domestic prices as overseas rates.',
+    a: 'All selling prices on ExpoTrade Live are overseas wholesale market rates in the local currency of each country — published by our market team with source and timestamp. India is treated only as the sourcing/origin market in costing. We never present Indian domestic prices as overseas rates.',
   },
   {
     q: 'Which products are covered?',
@@ -597,10 +597,10 @@ const FAQS = [
   },
   {
     q: 'How does the export calculator work?',
-    a: 'Enter your India-side costs in INR (product, packing, transport), choose the route and container, add freight/CHA/duties, and set the expected selling price in the destination currency. Expotrade Live returns landed cost per box/kg/tonne, expected revenue, gross profit and margin — saved as a permanent cost sheet you can export as PDF.',
+    a: 'Enter your India-side costs in INR (product, packing, transport), choose the route and container, add freight/CHA/duties, and set the expected selling price in the destination currency. ExpoTrade Live returns landed cost per box/kg/tonne, expected revenue, gross profit and margin — saved as a permanent cost sheet you can export as PDF.',
   },
   {
-    q: 'Can I use Expotrade Live on my phone at the packing house?',
+    q: 'Can I use ExpoTrade Live on my phone at the packing house?',
     a: 'Yes. The app is fully responsive — phone, tablet and desktop. On mobile you get an app-style bottom navigation with the calculator one tap away, designed for quick entries during dispatch.',
   },
   {
@@ -623,8 +623,8 @@ function Faq() {
           <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Questions, answered</h2>
           <p className="mt-4 text-muted-foreground sm:text-lg">
             Anything else on your mind? Write to us at{' '}
-            <a href="mailto:support@freshmcalc.com" className="font-bold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300">
-              support@freshmcalc.com
+            <a href="mailto:support@expotrade.live" className="font-bold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300">
+              support@expotrade.live
             </a>{' '}
             — we reply within one business day.
           </p>

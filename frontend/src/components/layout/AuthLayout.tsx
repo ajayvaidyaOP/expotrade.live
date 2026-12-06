@@ -121,7 +121,7 @@ function ServerStatusBanner() {
         <div className="min-w-0">
           <p className="text-sm font-bold text-amber-900 dark:text-amber-200">Backend server is not connected</p>
           <p className="mt-0.5 text-[13px] leading-relaxed text-amber-800/85 dark:text-amber-200/75">
-            Login needs the Expotrade Live server running. In this preview only the website is live — explore the full
+            Login needs the ExpoTrade Live server running. In this preview only the website is live — explore the full
             app with sample data instead:
           </p>
         </div>

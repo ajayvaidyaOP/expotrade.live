@@ -140,7 +140,7 @@ export default function Settings() {
     } catch (e: any) {
       toast({
         title: 'Could not delete account',
-        description: apiError(e, 'Please try again or email support@freshmcalc.com.'),
+        description: apiError(e, 'Please try again or email support@expotrade.live.'),
         variant: 'destructive',
       });
       setDeleting(false);
@@ -240,7 +240,7 @@ export default function Settings() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base"><MonitorSmartphone className="h-5 w-5 text-brand-600 dark:text-brand-400" /> Appearance</CardTitle>
-            <CardDescription>Choose how Expotrade Live looks on this device.</CardDescription>
+            <CardDescription>Choose how ExpoTrade Live looks on this device.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Theme">
@@ -323,7 +323,7 @@ export default function Settings() {
           <CardTitle className="flex items-center gap-2 text-base">
             <FileText className="h-5 w-5 text-brand-600 dark:text-brand-400" /> Legal & data
           </CardTitle>
-          <CardDescription>How Expotrade Live handles your account and business data.</CardDescription>
+          <CardDescription>How ExpoTrade Live handles your account and business data.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-2 sm:flex-row">
           <Button asChild variant="outline" className="w-full sm:w-auto">
@@ -342,7 +342,7 @@ export default function Settings() {
       {/* Sign out */}
       <div className="flex flex-col gap-3 rounded-3xl border border-border/80 bg-card p-5 sm:flex-row sm:items-center">
         <div className="flex-1">
-          <h3 className="font-display text-[15px] font-bold">Sign out of Expotrade Live</h3>
+          <h3 className="font-display text-[15px] font-bold">Sign out of ExpoTrade Live</h3>
           <p className="text-sm text-muted-foreground">You'll need to sign in again to view market rates on this device.</p>
         </div>
         <Button variant="outline" onClick={logout} className="w-full shrink-0 sm:w-auto">
@@ -369,7 +369,7 @@ export default function Settings() {
       <Dialog open={deleteOpen} onOpenChange={(open) => { setDeleteOpen(open); if (!open) setDeleteConfirm(''); }}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete your Expotrade Live account?</DialogTitle>
+            <DialogTitle>Delete your ExpoTrade Live account?</DialogTitle>
             <DialogDescription>
               This removes your profile, all saved cost sheets and cancels any active plan immediately. Your email is
               anonymised and you can sign up again later with the same address.

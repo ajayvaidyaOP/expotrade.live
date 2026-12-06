@@ -23,7 +23,7 @@ export function demoUser(role: 'CUSTOMER' | 'ADMIN' = 'CUSTOMER') {
   const in60Days = new Date(Date.now() + 60 * 86_400_000).toISOString();
   const in30DaysAgo = new Date(Date.now() - 30 * 86_400_000).toISOString();
   return {
-    email: 'demo@freshmcalc.com',
+    email: 'demo@expotrade.live',
     role,
     status: 'ACTIVE',
     firstName: 'Demo',
@@ -147,10 +147,10 @@ const DEMO_MARKETS: any[] = [
 
 // "1 unit = N INR". OMR is intentionally missing so the "no rate yet" warning can be seen.
 const DEMO_FX: any[] = [
-  { id: 1, currency: 'AED', inrPerUnit: 23.98, effectiveDate: minsAgo(120), source: 'Demo bank rate', updatedBy: 'admin@freshmcalc.com' },
-  { id: 2, currency: 'SAR', inrPerUnit: 24.3, effectiveDate: minsAgo(120), source: 'Demo bank rate', updatedBy: 'admin@freshmcalc.com' },
-  { id: 3, currency: 'EUR', inrPerUnit: 96.5, effectiveDate: minsAgo(120), source: 'Demo bank rate', updatedBy: 'admin@freshmcalc.com' },
-  { id: 4, currency: 'USD', inrPerUnit: 91.2, effectiveDate: minsAgo(120), source: 'Demo bank rate', updatedBy: 'admin@freshmcalc.com' },
+  { id: 1, currency: 'AED', inrPerUnit: 23.98, effectiveDate: minsAgo(120), source: 'Demo bank rate', updatedBy: 'admin@expotrade.live' },
+  { id: 2, currency: 'SAR', inrPerUnit: 24.3, effectiveDate: minsAgo(120), source: 'Demo bank rate', updatedBy: 'admin@expotrade.live' },
+  { id: 3, currency: 'EUR', inrPerUnit: 96.5, effectiveDate: minsAgo(120), source: 'Demo bank rate', updatedBy: 'admin@expotrade.live' },
+  { id: 4, currency: 'USD', inrPerUnit: 91.2, effectiveDate: minsAgo(120), source: 'Demo bank rate', updatedBy: 'admin@expotrade.live' },
 ];
 
 const inDays = (d: number, hour = 8) => {
@@ -222,21 +222,21 @@ const DEMO_PORT_CHARGES: any[] = [];
 function seedCalculations(): any[] {
   return [
     {
-      id: 101, referenceNumber: 'FMC-2026-0101', product: 'Pomegranate', variety: 'Wonderful', grade: 'Grade A',
+      id: 101, referenceNumber: 'ETL-2026-0101', product: 'Pomegranate', variety: 'Wonderful', grade: 'Grade A',
       originPort: 'JNPA / Nhava Sheva', destinationPort: 'Jebel Ali Port, Dubai', containerType: 'REEFER',
       numberOfBoxes: 1000, netWeightKg: 5000, conversionRateInrToAed: 0.044,
       totalLandedCostAed: 24390.4, grossProfitAed: 18109.6, profitMarginPercent: 42.6, expectedRevenueAed: 42500,
       costPerBoxAed: 24.39, costPerKgAed: 4.88, createdAt: minsAgo(60 * 26), status: 'SAVED',
     },
     {
-      id: 102, referenceNumber: 'FMC-2026-0098', product: 'Green Chilli', variety: 'G4', grade: 'Export grade',
+      id: 102, referenceNumber: 'ETL-2026-0098', product: 'Green Chilli', variety: 'G4', grade: 'Export grade',
       originPort: 'Mundra Port', destinationPort: 'Jebel Ali Port, Dubai', containerType: 'REEFER',
       numberOfBoxes: 1400, netWeightKg: 5600, conversionRateInrToAed: 0.044,
       totalLandedCostAed: 13552, grossProfitAed: 12698, profitMarginPercent: 48.4, expectedRevenueAed: 26250,
       costPerBoxAed: 9.68, costPerKgAed: 2.42, createdAt: minsAgo(60 * 72), status: 'SAVED',
     },
     {
-      id: 103, referenceNumber: 'FMC-2026-0091', product: 'Banana', variety: 'Robusta', grade: 'Premium',
+      id: 103, referenceNumber: 'ETL-2026-0091', product: 'Banana', variety: 'Robusta', grade: 'Premium',
       originPort: 'JNPA / Nhava Sheva', destinationPort: 'Jebel Ali Port, Dubai', containerType: '40HC',
       numberOfBoxes: 1080, netWeightKg: 14040, conversionRateInrToAed: 0.0438,
       totalLandedCostAed: 24710, grossProfitAed: 8770, profitMarginPercent: 26.2, expectedRevenueAed: 33480,
@@ -287,7 +287,7 @@ function computeDemoCalculation(body: any) {
   return {
     ...body,
     id: Date.now(),
-    referenceNumber: `FMC-DEMO-${Math.floor(1000 + Math.random() * 9000)}`,
+    referenceNumber: `ETL-DEMO-${Math.floor(1000 + Math.random() * 9000)}`,
     totalPurchaseInr: Number(purchaseInr.toFixed(2)),
     totalOriginInr: Number(totalOriginInr.toFixed(2)),
     totalFreightInr: Number(totalFreightInr.toFixed(2)),
@@ -321,17 +321,17 @@ export function demoAdapter(config: any) {
   const body = config.data ? JSON.parse(config.data) : {};
 
   if (url.includes('/auth/')) {
-    return ok(config, { token: 'demo-token', email: body.email || 'demo@freshmcalc.com', role: 'CUSTOMER', status: 'ACTIVE' });
+    return ok(config, { token: 'demo-token', email: body.email || 'demo@expotrade.live', role: 'CUSTOMER', status: 'ACTIVE' });
   }
   if (url.endsWith('/admin/users') && method === 'get') {
     return ok(config, [
       {
-        id: 1, email: 'demo@freshmcalc.com', firstName: 'Demo', lastName: 'Trader', company: 'Fresh Produce Exports',
+        id: 1, email: 'demo@expotrade.live', firstName: 'Demo', lastName: 'Trader', company: 'ExpoTrade Live',
         role: 'CUSTOMER', status: 'ACTIVE', createdAt: minsAgo(60 * 24 * 45), activePlanName: 'Quarterly',
         currentPeriodEnd: new Date(Date.now() + 45 * 86_400_000).toISOString(),
       },
       {
-        id: 2, email: 'admin@freshmcalc.com', firstName: 'Admin', lastName: '', company: 'Expotrade Live',
+        id: 2, email: 'admin@expotrade.live', firstName: 'Admin', lastName: '', company: 'ExpoTrade Live',
         role: 'ADMIN', status: 'ACTIVE', createdAt: minsAgo(60 * 24 * 90), activePlanName: null, currentPeriodEnd: null,
       },
     ]);
@@ -358,7 +358,7 @@ export function demoAdapter(config: any) {
   }
   if (url.includes('/markets/exchange-rates')) {
     if (method === 'post') {
-      const row = { id: Date.now(), currency: body.currency, inrPerUnit: body.inrPerUnit, effectiveDate: new Date().toISOString(), source: body.source || 'Demo entry', updatedBy: 'admin@freshmcalc.com' };
+      const row = { id: Date.now(), currency: body.currency, inrPerUnit: body.inrPerUnit, effectiveDate: new Date().toISOString(), source: body.source || 'Demo entry', updatedBy: 'admin@expotrade.live' };
       const at = DEMO_FX.findIndex((r) => r.currency === row.currency);
       if (at >= 0) DEMO_FX[at] = row;
       else DEMO_FX.push(row);

@@ -208,7 +208,7 @@ export default function Dashboard() {
               <EmptyState
                 icon={CircleAlert}
                 title="Could not load market rates"
-                description="The Expotrade Live server didn't respond. Check your connection and try again."
+                description="The ExpoTrade Live server didn't respond. Check your connection and try again."
                 action={
                   <Button variant="outline" onClick={() => refetch()}>
                     <RefreshCcw className="h-4 w-4" /> Retry

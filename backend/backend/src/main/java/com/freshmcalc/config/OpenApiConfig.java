@@ -22,12 +22,12 @@ public class OpenApiConfig {
     @Bean
     public OpenAPI freshmcalcOpenAPI() {
         return new OpenAPI()
-            .addServersItem(new Server().url(basePath).description("Expotrade Live API"))
+            .addServersItem(new Server().url(basePath).description("ExpoTrade Live API"))
             .info(new Info()
-                .title("Expotrade Live API")
+                .title("ExpoTrade Live API")
                 .description("Multi-country fresh produce market-rate and India export costing platform.")
                 .version("1.0.0")
-                .contact(new Contact().name("Expotrade Live Support").email("support@freshmcalc.example"))
-                .license(new License().name("Proprietary").url("https://freshmcalc.example/terms")));
+                .contact(new Contact().name("ExpoTrade Live Support").email("support@expotrade.live"))
+                .license(new License().name("Proprietary").url("https://expotrade.live/terms")));
     }
 }

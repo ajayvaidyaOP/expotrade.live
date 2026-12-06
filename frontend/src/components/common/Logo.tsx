@@ -25,7 +25,7 @@ interface LogoProps {
 
 export function Logo({ to = '/', tone = 'auto', compact = false, className }: LogoProps) {
   return (
-    <Link to={to} className={cn('group flex items-center gap-2.5 outline-none', className)} aria-label="Expotrade Live home">
+    <Link to={to} className={cn('group flex items-center gap-2.5 outline-none', className)} aria-label="ExpoTrade Live home">
       <LogoMark className="transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105" />
       {!compact && (
         <span className="flex flex-col leading-none">

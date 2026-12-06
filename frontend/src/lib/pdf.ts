@@ -95,7 +95,7 @@ export async function generateQuotationPdf(data: QuotationData): Promise<void> {
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(20);
-  doc.text('Expotrade Live', 16, 16);
+  doc.text('ExpoTrade Live', 16, 16);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(200, 230, 210);
@@ -298,12 +298,12 @@ export async function generateQuotationPdf(data: QuotationData): Promise<void> {
     { maxWidth: pageWidth - 32 }
   );
   doc.text(
-    `Expotrade Live · Destination-market rates in ${CUR} · India is the sourcing origin · freshmcalc.com`,
+    `ExpoTrade Live · Destination-market rates in ${CUR} · India is the sourcing origin · expotrade.live`,
     16,
     footerY + 10
   );
 
-  const filename = `freshmcalc-costing-${(data.referenceNumber || 'draft').replace(/[^\w-]+/g, '_')}.pdf`;
+  const filename = `expotrade-live-costing-${(data.referenceNumber || 'draft').replace(/[^\w-]+/g, '_')}.pdf`;
 
   if (isNativeApp()) {
     const [{ Filesystem, Directory }, { Share }] = await Promise.all([
@@ -318,8 +318,8 @@ export async function generateQuotationPdf(data: QuotationData): Promise<void> {
       directory: Directory.Cache,
     });
     await Share.share({
-      title: 'Expotrade Live quotation',
-      text: `Expotrade Live costing ${data.referenceNumber || 'draft'}`,
+      title: 'ExpoTrade Live quotation',
+      text: `ExpoTrade Live costing ${data.referenceNumber || 'draft'}`,
       url: written.uri,
       dialogTitle: 'Save or share your quotation',
     });

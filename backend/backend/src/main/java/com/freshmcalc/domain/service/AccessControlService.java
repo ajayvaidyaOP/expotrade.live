@@ -51,7 +51,7 @@ public class AccessControlService {
         boolean allowed = hasFeature(subscriptionService.getEntitlements(user.getId()), feature);
         if (!allowed) {
             throw new AccessDeniedException(
-                feature.label() + " needs an active Expotrade Live plan. Subscribe or renew from Subscription & Billing.");
+                feature.label() + " needs an active ExpoTrade Live plan. Subscribe or renew from Subscription & Billing.");
         }
     }
 

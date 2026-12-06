@@ -36,7 +36,7 @@ export async function payDocumentOrder(order: { id: number; orderNo: string; ser
       key: rzp.keyId,
       amount: rzp.amount,
       currency: rzp.currency || 'INR',
-      name: 'Expotrade Live',
+      name: 'ExpoTrade Live',
       description: `${order.serviceName} (${order.orderNo})`,
       order_id: rzp.orderId,
       prefill: { email: order.contactEmail || user?.email || '', contact: order.contactPhone || user?.phone || '' },

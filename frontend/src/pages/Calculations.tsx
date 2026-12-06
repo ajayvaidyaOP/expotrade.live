@@ -113,7 +113,7 @@ export default function Calculations() {
           <EmptyState
             icon={CircleAlert}
             title="Could not load your cost sheets"
-            description="The Expotrade Live server didn't respond. Your saved sheets are safe — please retry."
+            description="The ExpoTrade Live server didn't respond. Your saved sheets are safe — please retry."
             action={
               <Button onClick={() => refetch()}>
                 <RefreshCcw className="h-4 w-4" /> Retry

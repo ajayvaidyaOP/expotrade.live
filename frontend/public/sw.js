@@ -1,5 +1,5 @@
 /*
- * FreshmCalc service worker — installable app shell.
+ * ExpoTrade Live service worker — installable app shell.
  *
  * Rules:
  *  • The app shell works offline (rates/sheets still need the API).
@@ -7,7 +7,9 @@
  *    or rates can't leak to another user on a shared device.
  *  • Hashed build assets are cached-first for instant navigation.
  */
-const VERSION = 'freshmcalc-v1';
+const CACHE_PREFIX = 'expotrade-live-';
+const VERSION = `${CACHE_PREFIX}v2`;
+const LEGACY_CACHE_PREFIX = 'freshmcalc-';
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const SHELL = [
@@ -34,7 +36,11 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => !key.startsWith(VERSION)).map((key) => caches.delete(key)))
+        Promise.all(
+          keys
+            .filter((key) => (key.startsWith(CACHE_PREFIX) || key.startsWith(LEGACY_CACHE_PREFIX)) && !key.startsWith(VERSION))
+            .map((key) => caches.delete(key))
+        )
       )
       .then(() => self.clients.claim())
   );

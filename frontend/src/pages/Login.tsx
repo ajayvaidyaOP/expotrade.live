@@ -73,7 +73,7 @@ export default function Login() {
       subtitle="Sign in to view live market rates for every country and your saved export cost sheets."
       footer={
         <>
-          New to Expotrade Live?{' '}
+          New to ExpoTrade Live?{' '}
           <Link to="/register" className="font-bold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300">
             Create a free account
           </Link>

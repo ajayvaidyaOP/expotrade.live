@@ -8,7 +8,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 /**
- * Spring Security UserDetails adapter for Expotrade Live User.
+ * Spring Security UserDetails adapter for ExpoTrade Live User.
  */
 public class CustomerUserDetails implements UserDetails {
 

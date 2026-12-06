@@ -28,7 +28,7 @@ const productSchema = z.object({
 });
 
 const varietySchema = z.object({
-  productId: z.coerce.number().min(1, 'Select a product'),
+  productId: z.coerce.number<number>().min(1, 'Select a product'),
   variety: z.string().min(1, 'Variety is required'),
   grade: z.string().optional(),
   defaultPackagingUnit: z.string().min(1),

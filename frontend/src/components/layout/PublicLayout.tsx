@@ -183,14 +183,14 @@ export function PublicLayout() {
             <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">Trade corridor</h3>
             <ul className="mt-4 space-y-3 text-sm text-brand-200/85">
               <li className="flex gap-2.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lime-300" /> India (sourcing) → overseas selling markets</li>
-              <li className="flex gap-2.5"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-lime-300" /> support@freshmcalc.com</li>
+              <li className="flex gap-2.5"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-lime-300" /> support@expotrade.live</li>
               <li className="flex gap-2.5"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-lime-300" /> Mon–Sat, 9:00–19:00 IST</li>
             </ul>
           </div>
         </div>
         <div className="border-t border-white/10">
           <div className="container flex flex-col items-center justify-between gap-2 py-5 text-center text-xs text-brand-200/60 sm:flex-row sm:text-left">
-            <p>© {new Date().getFullYear()} Expotrade Live. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} ExpoTrade Live. All rights reserved.</p>
             <p>All selling prices shown are overseas market prices in the local currency of each country. Indian domestic prices are never presented as overseas rates.</p>
           </div>
         </div>

@@ -143,7 +143,7 @@ export default function Pricing() {
 
         {usingFallback && !isLoading && (
           <p className="mt-6 text-center text-xs text-muted-foreground">
-            Showing reference pricing. Current plan details load when the Expotrade Live server is available.
+            Showing reference pricing. Current plan details load when the ExpoTrade Live server is available.
           </p>
         )}
 
@@ -177,7 +177,7 @@ export default function Pricing() {
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-900 dark:text-brand-300">
                   <CreditCard className="h-3 w-3" strokeWidth={2.5} />
                 </span>
-                Need a team or enterprise plan for your trading house? Mail us at support@freshmcalc.com.
+                Need a team or enterprise plan for your trading house? Mail us at support@expotrade.live.
               </li>
             </ul>
           </div>

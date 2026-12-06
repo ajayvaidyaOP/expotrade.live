@@ -49,7 +49,7 @@ export function PlanLock({ title, description, benefits = [] }: PlanLockProps) {
           {native ? (
             <>
               <Button asChild size="lg" className="w-full sm:w-auto">
-                <a href="mailto:support@freshmcalc.com?subject=Enable%20my%20Expotrade%20Live%20plan">
+                <a href="mailto:support@expotrade.live?subject=Enable%20my%20Expotrade%20Live%20plan">
                   <Mail className="h-4 w-4" /> Ask about your plan
                 </a>
               </Button>

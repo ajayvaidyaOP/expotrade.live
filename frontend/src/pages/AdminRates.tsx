@@ -27,11 +27,11 @@ import { formatMoney } from '@/lib/format';
 import { toast } from '@/hooks/use-toast';
 
 const schema = z.object({
-  productVarietyId: z.coerce.number().min(1, 'Select a product variety'),
+  productVarietyId: z.coerce.number<number>().min(1, 'Select a product variety'),
   marketName: z.string().optional(),
   country: z.string().min(1),
   city: z.string().optional(),
-  priceAmount: z.coerce.number().positive('Price must be greater than 0'),
+  priceAmount: z.coerce.number<number>().positive('Price must be greater than 0'),
   currency: z.string().min(1),
   pricingUnit: z.string().min(1),
   packagingDetails: z.string().optional(),

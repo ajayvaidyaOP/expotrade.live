@@ -85,7 +85,7 @@ export function MainLayout() {
           <Outlet />
         </main>
         <footer className="hidden border-t border-border/60 px-6 py-4 text-center text-xs text-muted-foreground md:block lg:px-8">
-          Expotrade Live · Destination-market wholesale rates in each market's own currency — India is the sourcing origin. Indian domestic prices are never shown as market rates.
+          ExpoTrade Live · Destination-market wholesale rates in each market's own currency — India is the sourcing origin. Indian domestic prices are never shown as market rates.
         </footer>
       </div>
 

@@ -1,217 +1,144 @@
-# Deploy FreshmCalc on a VPS
+# ExpoTrade Live — native Ubuntu deployment
 
-The short, copy-paste version. Deep operational detail lives in [`docs/deployment.md`](docs/deployment.md); verification gates and Play release steps are in [`docs/production-readiness.md`](docs/production-readiness.md). DNS, builds and reviews can take longer than the commands themselves.
+This runbook deploys the existing app (React/Vite + Spring Boot + MySQL 8) without Docker. It is designed to coexist with other applications on the VPS: it creates a dedicated `expotrade-live` systemd unit, binds Spring Boot only to `127.0.0.1:8084`, serves the built SPA from `/var/www/expotrade.live`, and provides a separate Nginx virtual-host file. It does **not** edit existing sites or services.
 
-```
-internet ──► nginx :80/:443 ──┬──► frontend (React SPA)
-                              └──► backend (Spring Boot) ──► postgres
-```
+> **Database safety:** never connect this app to the existing `expotrade` database. Use only `expotrade_live` and the dedicated `expotrade_live_app` user. Do not import `freshmcalc-current-backup.sql` or any sample/backup data without explicit authorization. Flyway applies the existing versioned migrations to the new database only.
 
-**You need:** a Linux VPS (2 vCPU / 4 GB is a starting sizing hypothesis, Ubuntu 24.04), a domain, and DNS
-access. Provider pricing and required capacity vary; load-test before promising either.
+## 1. Audit the VPS first (do not overwrite anything)
 
----
-
-## 1. Prepare the server
+Log in as root, inspect current Nginx and ports, and confirm whether the domain is already configured:
 
 ```bash
-ssh root@YOUR_SERVER_IP
-
-apt update && apt install -y git curl
-curl -fsSL https://get.docker.com | sh
-docker --version && docker compose version
+nginx -T 2>&1 | less
+nginx -T 2>&1 | grep -nE 'server_name .*expotrade\.live|listen .*(:)?(80|443)'
+ss -ltnp
+systemctl list-units --type=service --state=running
 ```
 
-Open ports **22, 80, 443** in your provider's firewall panel.
+If `expotrade.live` is already served by another site, stop here and coordinate routing; do not enable a duplicate `server_name`. Confirm DNS A/AAAA records for `expotrade.live` and `www.expotrade.live` point to this VPS. The existing Nginx listener remains the only public listener; the API must not be exposed publicly on 8084.
 
-## 2. Get the code
+Install/verify Java 21, Node.js 22, MySQL 8 client/server, Nginx, Git, rsync, and gzip using the VPS owner's approved package source. Check the currently installed MySQL before any provisioning. Do not run a database restore/import or touch `expotrade`.
+
+## 2. Provision the isolated database
+
+Generate a long random password and keep it in a password manager. Use a MySQL administrative session (`sudo mysql`) and substitute that password in the statements below; create only the new schema/user:
+
+```sql
+CREATE DATABASE IF NOT EXISTS expotrade_live
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE USER IF NOT EXISTS 'expotrade_live_app'@'127.0.0.1' IDENTIFIED BY 'REPLACE_WITH_UNIQUE_RANDOM_PASSWORD';
+GRANT ALL PRIVILEGES ON expotrade_live.* TO 'expotrade_live_app'@'127.0.0.1';
+FLUSH PRIVILEGES;
+```
+
+`GRANT` is scoped to `expotrade_live.*`; do not grant global privileges. If this account already exists, inspect its grants rather than resetting credentials blindly. Verify explicitly:
+
+```sql
+SHOW DATABASES LIKE 'expotrade_live';
+SHOW GRANTS FOR 'expotrade_live_app'@'127.0.0.1';
+```
+
+Do not select or alter the `expotrade` database.
+
+## 3. Build from the checked-out project
+
+The checkout is expected at `/root/expotrade.live`. Keep it owned by root; do not run the Java process as root. Build from the intended branch/commit (do not change branches as part of an update):
 
 ```bash
-mkdir -p /opt/freshmcalc
-git clone https://github.com/ajayvaidyaOP/freshmcalc.git /opt/freshmcalc
-cd /opt/freshmcalc
-git checkout main
+cd /root/expotrade.live/frontend
+npm ci
+npm run build
+npm test
+
+cd /root/expotrade.live/backend
+./gradlew clean test bootJar
 ```
 
-## 3. Create the secrets
+The Spring build requires a JDK 21 toolchain. Resolve any build/test failures before deploying. The checked-in frontend build can deploy without Docker.
+
+## 4. Install the app runtime and secrets
 
 ```bash
-cd /opt/freshmcalc/infrastructure
-cp .env.example .env
-
-openssl rand -base64 24   # → DB_PASSWORD
-openssl rand -base64 48   # → JWT_SECRET
-
-nano .env
+useradd --system --home /var/lib/expotrade-live --shell /usr/sbin/nologin expotrade-live 2>/dev/null || true
+install -d -o root -g expotrade-live -m 0750 /opt/expotrade-live
+install -d -o expotrade-live -g expotrade-live -m 0750 /var/lib/expotrade-live /var/log/expotrade-live
+install -d -o root -g www-data -m 0755 /var/www/expotrade.live
+install -d -o root -g root -m 0700 /etc/expotrade-live
+install -m 0600 /root/expotrade.live/infrastructure/expotrade-live.env.example /etc/expotrade-live/expotrade-live.env
+openssl rand -base64 48
 ```
 
-Fill in at minimum:
+Edit `/etc/expotrade-live/expotrade-live.env` with a secure editor. Set a random `JWT_SECRET`, strong MySQL password, `DB_USERNAME=expotrade_live_app`, the exact local `DB_URL` database `expotrade_live`, a temporary unique admin password (at least 16 characters), and `ADMIN_EMAIL`. Set `APP_PUBLIC_URL=https://expotrade.live`, `CORS_ALLOWED_ORIGINS=https://expotrade.live,https://www.expotrade.live`, and keep `RAZORPAY_TEST_MODE=true`. Keep Razorpay keys empty until test credentials have explicitly been configured; never switch to live mode without explicitly authorized live credentials and successful payment/webhook testing. Keep reset-link logging disabled.
 
-| Variable | Value |
-|---|---|
-| `DB_PASSWORD` | the 24-byte secret you just generated |
-| `JWT_SECRET` | the 48-byte secret |
-| `CORS_ALLOWED_ORIGINS` | `https://your-domain.com` |
-| `APP_PUBLIC_URL` | `https://your-domain.com` |
-| `ADMIN_EMAIL` | your email (creates the first admin) |
-| `ADMIN_PASSWORD` | a temporary strong password |
-| `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | leave empty for the first startup; configure after HTTPS |
-| `RAZORPAY_TEST_MODE` | `true` only with test keys; `false` with live keys |
-| `RAZORPAY_WEBHOOK_SECRET` | any long random string; paste the same in Razorpay when configuring webhooks |
-
-Leave `MAIL_HOST` empty for now — the app runs, password-reset emails just
-aren't delivered yet.
-
-## 4. Start
+Do not put secrets into shell commands, Git, or logs. Restrict the populated file:
 
 ```bash
-docker compose config --quiet
-docker compose up -d --build
-docker compose ps            # wait until all four say "healthy" (5–10 min first time)
-curl -s http://127.0.0.1/health
+chown root:expotrade-live /etc/expotrade-live/expotrade-live.env
+chmod 0640 /etc/expotrade-live/expotrade-live.env
 ```
 
-You can check the HTTP page, but **do not enter admin credentials until HTTPS is working**. Complete the next two steps first.
+Create an initial database backup before the first startup/migration (see Backups below). The first startup runs Flyway migrations against `expotrade_live`. Inspect status/logs and confirm the app does not mention or connect to `expotrade`.
 
-## 5. Point the domain at the server
-
-At your DNS provider add:
-
-| Type | Name | Value |
-|---|---|---|
-| A | `@` | your server IP |
-| A | `www` | your server IP |
-
-Check with `ping your-domain.com` — it must show the server IP before the next
-step.
-
-## 6. HTTPS (one command)
+Copy the current backend jar into the isolated runtime path:
 
 ```bash
-cd /opt/freshmcalc/infrastructure
-./scripts/init-letsencrypt.sh your-domain.com you@your-domain.com
+install -o root -g expotrade-live -m 0640 /root/expotrade.live/backend/build/libs/*.jar /opt/expotrade-live/app.jar
 ```
 
-For a rehearsal you may prefix the command with `STAGING=1`; staging certificates are not browser-trusted. Rerun without that variable to obtain the real certificate before users sign in.
-
-Then switch the app to HTTPS:
+Install and start only this service:
 
 ```bash
-sed -i 's|^APP_PUBLIC_URL=.*|APP_PUBLIC_URL=https://your-domain.com|' .env
-sed -i 's|^CORS_ALLOWED_ORIGINS=.*|CORS_ALLOWED_ORIGINS=https://your-domain.com|' .env
-docker compose up -d backend
-curl -s https://your-domain.com/health
+install -m 0644 /root/expotrade.live/infrastructure/systemd/expotrade-live.service /etc/systemd/system/expotrade-live.service
+systemctl daemon-reload
+systemctl enable --now expotrade-live
+systemctl status expotrade-live --no-pager
+curl --fail http://127.0.0.1:8084/actuator/health
+journalctl -u expotrade-live -n 100 --no-pager
 ```
 
-Now log in as admin over HTTPS, change the password if desired, then remove the bootstrap secret:
+## 5. TLS and the separate Nginx vhost
+
+Do not use a command that overwrites the active default site. Obtain a certificate via webroot/standalone only after coordinating with the current Nginx owner. Example webroot flow (the ACME path is exposed by the supplied vhost):
 
 ```bash
-nano .env                     # delete the ADMIN_PASSWORD line
-docker compose up -d backend
+install -d -o www-data -g www-data /var/www/letsencrypt
+install -m 0644 /root/expotrade.live/infrastructure/nginx/expotrade.live.acme.conf.example /etc/nginx/sites-available/expotrade.live
+# Only after reviewing nginx -T and confirming no other server owns this domain:
+ln -s /etc/nginx/sites-available/expotrade.live /etc/nginx/sites-enabled/expotrade.live
+nginx -t && systemctl reload nginx
+certbot certonly --webroot -w /var/www/letsencrypt --email you@example.com --agree-tos --no-eff-email -d expotrade.live -d www.expotrade.live
 ```
 
-Auto-renew (certificates last 90 days):
+After the certificate exists, replace only this new application's temporary config with the full TLS example, and inspect/test the aggregate configuration before reload:
 
 ```bash
-crontab -e
-15 3 * * * cd /opt/freshmcalc/infrastructure && ./scripts/renew-certs.sh >> /var/log/freshmcalc-tls.log 2>&1
+install -m 0644 /root/expotrade.live/infrastructure/nginx/expotrade.live.conf.example /etc/nginx/sites-available/expotrade.live
+nginx -t && systemctl reload nginx
 ```
 
-## 7. Payments
+If the symlink already exists, inspect it rather than replacing it. The vhost serves SPA routes, proxies the unchanged `/api/v1/...` API to loopback port 8084, and does not bind another Nginx listener. Confirm HTTPS, static assets, CORS, API and health endpoint before allowing users to sign in.
 
-1. Razorpay Dashboard → **Settings → API keys** → generate **live** keys.
-2. Put them in `.env`, set `RAZORPAY_TEST_MODE=false`, `docker compose up -d backend`.
-3. Razorpay → **Settings → Webhooks** → add
-   `https://your-domain.com/api/v1/webhooks/razorpay`
-   with the same secret as `RAZORPAY_WEBHOOK_SECRET`, events:
-   `payment.captured`, `payment.failed`, `order.paid`, `refund.created`,
-   `refund.processed`, `payment.refunded`.
-4. Buy one plan yourself, check `/subscription` shows it active, then refund it
-   in the dashboard and confirm the plan is cancelled.
+## 6. Admin, email, and payments
 
-Full contract: [`docs/razorpay.md`](docs/razorpay.md).
+After HTTPS is verified, sign in using the first-admin credentials and change/confirm the password. Then remove `ADMIN_PASSWORD` from the env file and restart only `expotrade-live`; the existing admin is not changed. Configure real SMTP details and test a password-reset email. Support sender/domain addresses must be verified before launch.
 
-## 8. Email (before your first paying customer)
+Razorpay remains in test mode. Test end-to-end checkout, signature verification, webhook signature and duplicate delivery. Live mode is intentionally guarded: the app requires an explicit live key ID and secret and a valid production configuration. Do not enable live payments until formally authorized; configure webhook URL `https://expotrade.live/api/v1/webhooks/razorpay` and verify it with test events first.
+
+## Backups and updates
+
+Take and verify a MySQL backup of **only** `expotrade_live` before each migration/deployment. Example using a root-only MySQL client defaults file with restrictive permissions (never put its password on the command line):
 
 ```bash
-nano .env
+install -m 0700 -d /var/backups/expotrade-live
+# Configure /root/.my.cnf securely for a backup-capable account scoped to expotrade_live.*
+mysqldump --defaults-extra-file=/root/.my.cnf --single-transaction --routines --triggers --no-create-db expotrade_live | gzip > /var/backups/expotrade-live/expotrade_live_$(date +%Y%m%d_%H%M%S).sql.gz
+gzip -t /var/backups/expotrade-live/expotrade_live_*.sql.gz
 ```
 
-```properties
-MAIL_HOST=smtp.zoho.in          # or Postmark / SES / Resend
-MAIL_PORT=587
-MAIL_USERNAME=no-reply@your-domain.com
-MAIL_PASSWORD=<app password>
-MAIL_FROM=no-reply@your-domain.com
-APP_MAIL_EXPOSE_RESET_LINK=false
-```
+Backups should be copied off-host and restoration rehearsals must use a separate scratch schema, never `expotrade`. No sample SQL or bundled backup is imported by this runbook.
 
-```bash
-docker compose up -d backend
-```
+For an update, pull only the intended commit in the existing checkout, rebuild and re-test, take a fresh backup, stage the jar/static build, then restart only `expotrade-live`. Check `journalctl -u expotrade-live`, `curl -f http://127.0.0.1:8084/actuator/health`, and `curl -I https://expotrade.live/`. Keep the previous jar and static build outside the active paths for rollback. Never run `docker`, `docker compose`, `drop database`, or commands against `expotrade`.
 
-Test: open `https://your-domain.com/forgot-password`, request a link, and
-confirm it arrives and expires after 30 minutes.
+## Current verification caveats
 
-## 9. Backups (do this before anyone pays)
-
-```bash
-crontab -e
-0 2 * * *  cd /opt/freshmcalc/infrastructure && docker compose exec -T postgres /backup/backup.sh >> /var/log/freshmcalc-backup.log 2>&1
-0 3 * * 0  cd /opt/freshmcalc/infrastructure && docker compose exec -T postgres /backup/verify-backup.sh >> /var/log/freshmcalc-backup.log 2>&1
-```
-
-Dumps land in `infrastructure/backups/` on the host. Sync that folder to object
-storage in another region — a backup on the same disk is not a backup.
-
----
-
-## Everyday release
-
-```bash
-cd /opt/freshmcalc/infrastructure
-./scripts/deploy.sh
-```
-
-Pull → database backup → rebuild → wait for `/health`. If it fails, the script
-prints the backend logs.
-
-## Rollback
-
-```bash
-cd /opt/freshmcalc
-git log --oneline -5          # find the previous good commit
-git checkout <commit>
-cd infrastructure && docker compose up -d --build
-```
-
-Database migrations are forward-only: a code rollback keeps the migrated
-schema. Verify that the old release is compatible with that schema before
-rolling back, and never hand-edit an already-applied `db/migration` file.
-
-## Useful commands
-
-```bash
-cd /opt/freshmcalc/infrastructure
-
-docker compose ps                        # status + health
-docker compose logs -f backend           # live API logs (X-Request-Id per line)
-docker compose logs --since 1h backend   # recent errors
-docker compose restart backend           # restart one service
-docker compose exec -T postgres psql -U freshmcalc -d freshmcalc   # SQL shell
-docker compose down                      # stop (data survives)
-docker compose up -d                     # start again
-```
-
-## What to check after going live
-
-- [ ] `https://your-domain.com` loads with a valid padlock
-- [ ] With an entitled test account: sign in → calculate → save a cost sheet → download the PDF
-- [ ] A free account sees the upgrade card on **Dubai Live Rates** and cannot call the paid rates/save APIs directly
-- [ ] Password-reset email arrives
-- [ ] One real ₹499 payment activates the plan; refund cancels it
-- [ ] `https://your-domain.com/manifest.webmanifest` returns JSON (installable app)
-- [ ] `https://your-domain.com/privacy`, `/terms`, `/delete-account` are public
-- [ ] Uptime monitor on `https://your-domain.com/health`
-- [ ] Store builds point at your API: either edit `frontend/.env.native`, or
-      `VITE_API_BASE=https://your-domain.com/api/v1 npm run build:app`
+Frontend production build and unit tests are verified in the development workspace. Backend compilation, migrations against MySQL 8, live SMTP, CORS through the existing VPS proxy, and Razorpay checkout cannot be truthfully marked verified until run with JDK 21/MySQL 8 and approved staging credentials. Follow the test output and record those results before a production go-live.

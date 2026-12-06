@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
 const UPDATED = '22 October 2026';
-const CONTACT = 'support@freshmcalc.com';
+const CONTACT = 'support@expotrade.live';
 
 interface Section {
   heading: string;
@@ -19,7 +19,7 @@ const PRIVACY: Section[] = [
     heading: '1. Who we are',
     body: (
       <>
-        Expotrade Live ("we", "us") provides fresh-produce import/export costing tools and overseas wholesale market rates for
+        ExpoTrade Live ("we", "us") provides fresh-produce import/export costing tools and overseas wholesale market rates for
         traders and CHA-registered exporters. We act as the data fiduciary for the account data described below, under
         India's Digital Personal Data Protection Act, 2023.
       </>
@@ -51,7 +51,7 @@ const PRIVACY: Section[] = [
     heading: '4. Who we share it with',
     body: (
       <>
-        Only service providers who help us run Expotrade Live: Razorpay (payments), our email provider (password resets)
+        Only service providers who help us run ExpoTrade Live: Razorpay (payments), our email provider (password resets)
         and our hosting provider (in the region selected for the deployment). We do not sell your data and we do not share
         your cost sheets with other traders.
       </>
@@ -89,7 +89,7 @@ const PRIVACY: Section[] = [
   },
   {
     heading: '8. Children',
-    body: <>Expotrade Live is a business tool for people aged 18 and over. We do not knowingly collect data from children.</>,
+    body: <>ExpoTrade Live is a business tool for people aged 18 and over. We do not knowingly collect data from children.</>,
   },
   {
     heading: '9. Changes',
@@ -107,7 +107,7 @@ const TERMS: Section[] = [
     heading: '1. The service',
     body: (
       <>
-        Expotrade Live provides overseas wholesale price indications and an India export costing calculator. It is a
+        ExpoTrade Live provides overseas wholesale price indications and an India export costing calculator. It is a
         planning tool. Rates, duties and freight change daily; you remain responsible for verifying them with your CHA
         before filing a shipping bill or quoting a customer.
       </>
@@ -213,7 +213,7 @@ export default function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
           <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             {isPrivacy ? 'Privacy policy' : 'Terms of service'}
           </h1>
-          <p className="mt-2 text-sm text-muted-foreground">Last updated {UPDATED} · Applies to freshmcalc.com and the Expotrade Live mobile apps.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Last updated {UPDATED} · Applies to expotrade.live and the ExpoTrade Live mobile apps.</p>
         </div>
       </div>
 

@@ -21,11 +21,11 @@ import { formatDate, formatDateTime, formatNumber } from '@/lib/format';
 import { toast } from '@/hooks/use-toast';
 
 const chargeSchema = z.object({
-  portId: z.coerce.number().min(1, 'Choose a port.'),
+  portId: z.coerce.number<number>().min(1, 'Choose a port.'),
   direction: z.enum(['ORIGIN', 'DESTINATION']),
   chargeCategory: z.string().min(2, 'Choose a charge category.'),
   description: z.string().trim().min(2, 'Enter a charge description.').max(180),
-  amount: z.coerce.number().positive('Enter an amount greater than zero.'),
+  amount: z.coerce.number<number>().positive('Enter an amount greater than zero.'),
   currency: z.enum(['AED', 'INR', 'USD', 'EUR', 'GBP', 'SAR', 'QAR', 'OMR', 'SGD']),
   chargingBasis: z.enum(['PER_SHIPMENT', 'PER_CONTAINER', 'PER_KG', 'PER_TONNE', 'PER_CARTON']),
   shippingMode: z.enum(['SEA', 'AIR', 'ROAD', 'RAIL', 'ANY']),

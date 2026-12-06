@@ -93,7 +93,7 @@ public class AuthService {
         User user = userRepository.findByEmail(req.email().trim().toLowerCase())
             .orElseThrow(() -> new BadRequestException("Invalid email or password."));
         if (!"ACTIVE".equals(user.getStatus())) {
-            throw new BadRequestException("This account is not active. Contact support@freshmcalc.com.");
+            throw new BadRequestException("This account is not active. Contact support@expotrade.live.");
         }
         if (!passwordEncoder.matches(req.password(), user.getPasswordHash())) {
             throw new BadRequestException("Invalid email or password.");
@@ -201,7 +201,7 @@ public class AuthService {
             throw new BadRequestException("This reset link has expired. Please request a new one.");
         }
         if (!"ACTIVE".equals(user.getStatus())) {
-            throw new BadRequestException("This account is not active. Contact support@freshmcalc.com.");
+            throw new BadRequestException("This account is not active. Contact support@expotrade.live.");
         }
         user.setPasswordHash(passwordEncoder.encode(newPassword));
         user.setPasswordResetToken(null);

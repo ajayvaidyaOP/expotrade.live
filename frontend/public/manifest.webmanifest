@@ -1,7 +1,7 @@
 {
   "id": "/?source=freshmcalc-app",
-  "name": "FreshmCalc — Dubai Market Rates & Export Costing",
-  "short_name": "FreshmCalc",
+  "name": "ExpoTrade Live — Export Market Rates & Costing",
+  "short_name": "ExpoTrade",
   "description": "Live Dubai wholesale fruit & vegetable rates in AED, plus a complete India to Dubai export cost calculator with CHA, freight and commission.",
   "start_url": "/dashboard",
   "scope": "/",

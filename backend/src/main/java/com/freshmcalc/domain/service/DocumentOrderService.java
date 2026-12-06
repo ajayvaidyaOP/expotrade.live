@@ -93,7 +93,7 @@ public class DocumentOrderService {
                                 ObjectMapper objectMapper,
                                 @Value("${razorpay.key-id:}") String keyId,
                                 @Value("${razorpay.key-secret:}") String keySecret,
-                                @Value("${app.support.email:support@freshmcalc.com}") String supportEmail) {
+                                @Value("${app.support.email:support@expotrade.live}") String supportEmail) {
         this.orderRepository = orderRepository;
         this.planRepository = planRepository;
         this.fieldRepository = fieldRepository;
@@ -469,7 +469,7 @@ public class DocumentOrderService {
               <p style="line-height:1.6">Thank you, %s. Your payment for <b>%s</b> is confirmed and our support team has your details.
               We will register the document and email it to you by <b>%s</b> (%d working days).</p>
               <p style="line-height:1.6;font-size:13px;color:#5b6b62">If we need any extra papers we will write to this email address.
-              You can follow the status in Expotrade Live under Export Documents &gt; My orders.</p>
+              You can follow the status in ExpoTrade Live under Export Documents &gt; My orders.</p>
             </div>
             """.formatted(esc(o.getOrderNo()), esc(o.getContactName()), esc(o.getServiceName()),
                 o.getExpectedDeliveryDate(), o.getTurnaroundDays());

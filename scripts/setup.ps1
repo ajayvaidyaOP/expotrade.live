@@ -1,44 +1,33 @@
-# FreshmCalc Windows PowerShell setup
-# Run in an elevated PowerShell console.
-
+# ExpoTrade Live local development setup (Windows PowerShell)
+# This is a developer convenience script, not a production deployment tool.
 $ErrorActionPreference = "Stop"
 
-Write-Host "=== FreshmCalc Setup (PowerShell) ===" -ForegroundColor Cyan
+Write-Host "=== ExpoTrade Live local setup ===" -ForegroundColor Cyan
 
-# 1. Prerequisites check
-Write-Host "Checking prerequisites..."
-foreach ($cmd in @('java','gradle','node','npm','docker')) {
+foreach ($cmd in @('java','node','npm')) {
   if (!(Get-Command $cmd -ErrorAction SilentlyContinue)) {
-    Write-Warning "$cmd not found. Please install it first."
+    throw "$cmd is required. Install the supported JDK 21 / Node.js 22 toolchain first."
   }
 }
 
-# 2. Backend
-Write-Host "Setting up backend..."
+$javaVersion = (& java -version 2>&1 | Select-String 'version').ToString()
+Write-Host "Detected Java: $javaVersion"
+Write-Host "Configure a local MySQL 8 schema and dedicated user named expotrade_live before starting the backend."
+Write-Host "Never point this app at the existing expotrade database or import the bundled SQL backup."
+
 Push-Location backend
-if (!(Test-Path ".env")) {
-  New-Item -Path ".env" -Value @"
-DB_URL=jdbc:postgresql://localhost:5432/freshmcalc
-DB_USERNAME=freshmcalc
-DB_PASSWORD=freshmcalc
-JWT_SECRET=change-me-in-production
-RAZORPAY_TEST_MODE=true
-"@ -Force
-}
-Write-Host "Backend ready. Run: ./gradlew bootRun" -ForegroundColor Green
-Pop-Location
+try {
+  if (!(Test-Path ".env")) {
+    Copy-Item ".env.example" ".env"
+    Write-Warning "Created backend/.env from the safe template. Fill DB_PASSWORD and generate JWT_SECRET locally before bootRun."
+  }
+  Write-Host "Backend ready. Use ./gradlew bootRun after configuring local environment variables." -ForegroundColor Green
+} finally { Pop-Location }
 
-# 3. Frontend
-Write-Host "Setting up frontend..."
 Push-Location frontend
-if (!(Test-Path ".env")) {
-  New-Item -Path ".env" -Value "VITE_API_BASE=/api/v1" -Force
-}
-npm install
-Write-Host "Frontend ready. Run: npm run dev" -ForegroundColor Green
-Pop-Location
+try {
+  npm ci
+  Write-Host "Frontend ready. Run npm run dev to start Vite." -ForegroundColor Green
+} finally { Pop-Location }
 
-# 4. Docker Compose (optional full stack)
-Write-Host "To run the full stack with Docker: cd infrastructure && docker compose up --build" -ForegroundColor Cyan
-
-Write-Host "=== Setup complete ===" -ForegroundColor Green
+Write-Host "=== Setup complete; no services or databases were modified ===" -ForegroundColor Green

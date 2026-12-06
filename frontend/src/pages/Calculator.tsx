@@ -255,7 +255,7 @@ export default function Calculator() {
   });
   const vesselsQuery = useQuery({
     queryKey: ['vessels', 'upcoming'],
-    queryFn: () => vesselsService.listUpcoming(),
+    queryFn: () => vesselsService.listBookable(),
     enabled: calculatorAllowed,
   });
 
@@ -545,7 +545,7 @@ export default function Calculator() {
     });
 
   /** "Use the admin's rate" for CHA (India / destination) or the vessel freight. */
-  const useAdminRate = (kind: 'cha' | 'cha_dest' | 'freight') =>
+  const selectAdminRate = (kind: 'cha' | 'cha_dest' | 'freight') =>
     setForm((current) => ({
       ...current,
       chaOriginMode: kind === 'cha' ? 'admin' : current.chaOriginMode,
@@ -1127,7 +1127,7 @@ export default function Calculator() {
                     ? `${form.vessel.freightCurrency} ${formatNumber(Number(form.vessel.freightAmount), 2)} per container`
                     : 'not published — enter freight in the cost breakdown'}
                   {form.vessel.freightAmount && form.freightMode === 'own' && (
-                    <button type="button" onClick={() => useAdminRate('freight')} className="ml-2 font-bold text-brand-700 underline dark:text-brand-300">
+                    <button type="button" onClick={() => selectAdminRate('freight')} className="ml-2 font-bold text-brand-700 underline dark:text-brand-300">
                       Use admin freight
                     </button>
                   )}
@@ -1237,7 +1237,7 @@ export default function Calculator() {
                 usingAdmin={form.chaOriginMode === 'admin' && Boolean(adminCha.origin)}
                 onAmount={(value) => updateLine('cha', { amount: value })}
                 onToggle={(enabled) => updateLine('cha', { enabled })}
-                onUseAdmin={() => useAdminRate('cha')}
+                onUseAdmin={() => selectAdminRate('cha')}
               />
               <ChargeRow
                 title={`CHA — ${marketName} (import clearance)`}
@@ -1248,7 +1248,7 @@ export default function Calculator() {
                 usingAdmin={form.chaDestMode === 'admin' && Boolean(adminCha.destination)}
                 onAmount={(value) => updateLine('cha_dest', { amount: value, enabled: true })}
                 onToggle={(enabled) => updateLine('cha_dest', { enabled })}
-                onUseAdmin={() => useAdminRate('cha_dest')}
+                onUseAdmin={() => selectAdminRate('cha_dest')}
               />
               <div className="grid gap-3 sm:grid-cols-2">
                 <PercentRow

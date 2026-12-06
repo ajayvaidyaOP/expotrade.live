@@ -2,9 +2,10 @@
 # Regenerate infrastructure/nginx/realip.conf from Cloudflare's live IP ranges.
 # Run on the server whenever Cloudflare announces new ranges (a few times/year):
 #
-#   ./scripts/cloudflare-realip.sh && docker compose restart nginx
+#   ./scripts/cloudflare-realip.sh
+#   nginx -t && systemctl reload nginx
 #
-# Requires curl + jq.
+# Review the generated trusted-proxy list before including it. Requires curl.
 set -euo pipefail
 
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -20,4 +21,4 @@ OUT="${HERE}/../nginx/realip.conf"
   curl -fsS https://www.cloudflare.com/ips-v6 | sed 's/^/set_real_ip_from /; s/$/;/'
 } > "${OUT}"
 
-echo "Wrote ${OUT}. Reload nginx: docker compose restart nginx"
+echo "Wrote ${OUT}. Review it, then run: nginx -t && systemctl reload nginx"

@@ -59,7 +59,7 @@ tasks.named('test') {
     useJUnitPlatform()
 }
 
-// Only the Spring Boot fat jar should land in build/libs (the Dockerfile copies *.jar)
+// Emit only the runnable Spring Boot fat jar for native systemd deployment.
 tasks.named('jar') {
     enabled = false
 }

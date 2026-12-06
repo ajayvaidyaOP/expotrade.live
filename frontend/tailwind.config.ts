@@ -44,7 +44,7 @@ const config: Config = {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
-        // FreshmCalc brand greens — deep forest → fresh leaf
+        // ExpoTrade Live brand greens — deep forest → fresh leaf
         brand: {
           50: '#f2f9f4',
           100: '#e0f2e6',
