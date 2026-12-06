@@ -82,7 +82,7 @@ export default function Subscription() {
       toast({
         title: 'Manage your plan on the web',
         description:
-          'Store in-app purchases are not enabled in this build. Open freshmcalc.com in your browser to subscribe or renew.',
+          'Store in-app purchases are not enabled in this build. Open expotrade.live in your browser to subscribe or renew.',
       });
       return;
     }
@@ -100,7 +100,7 @@ export default function Subscription() {
         key: order.keyId,
         amount: order.amount,
         currency: order.currency || 'INR',
-        name: 'Expotrade Live',
+        name: 'ExpoTrade Live',
         description: `${plan.name} subscription`,
         order_id: order.orderId,
         prefill: { email: user?.email || '', contact: user?.phone || '' },
@@ -124,7 +124,7 @@ export default function Subscription() {
           } catch (e: any) {
             toast({
               title: 'Payment received, activation pending',
-              description: apiError(e, 'If the plan does not activate in a minute, contact support@freshmcalc.com with your payment id.'),
+              description: apiError(e, 'If the plan does not activate in a minute, contact support@expotrade.live with your payment id.'),
               variant: 'destructive',
             });
           } finally {
@@ -151,7 +151,7 @@ export default function Subscription() {
       setSubscribingId(null);
       toast({
         title: 'Checkout could not start',
-        description: apiError(e, 'Payment configuration may be required. Please contact support@freshmcalc.com.'),
+        description: apiError(e, 'Payment configuration may be required. Please contact support@expotrade.live.'),
         variant: 'destructive',
       });
     }
@@ -162,7 +162,7 @@ export default function Subscription() {
       <PageHeader
         eyebrow="Billing"
         title="Subscription & Payments"
-        description="Manage your Expotrade Live plan. Payments are processed securely in INR via Razorpay."
+        description="Manage your ExpoTrade Live plan. Payments are processed securely in INR via Razorpay."
       />
 
       {/* Current plan hero */}
@@ -218,10 +218,10 @@ export default function Subscription() {
           <div className="text-[13px] leading-relaxed">
             <p className="font-bold">Your subscription works here</p>
             <p className="mt-0.5 text-muted-foreground">
-              Signing in with your existing Expotrade Live account unlocks the same rates, calculator and saved sheets on
+              Signing in with your existing ExpoTrade Live account unlocks the same rates, calculator and saved sheets on
               this device. This version does not sell subscriptions in-app; our team can help with any plan change at{' '}
-              <a href="mailto:support@freshmcalc.com" className="font-semibold text-foreground underline underline-offset-4">
-                support@freshmcalc.com
+              <a href="mailto:support@expotrade.live" className="font-semibold text-foreground underline underline-offset-4">
+                support@expotrade.live
               </a>
               .
             </p>
@@ -331,7 +331,7 @@ export default function Subscription() {
             <CardTitle className="text-base">Secure Razorpay payments</CardTitle>
           </CardHeader>
           <CardContent className="text-sm leading-relaxed text-muted-foreground">
-            Pay with UPI, debit/credit cards or net-banking. Expotrade Live never stores your card details. The plan
+            Pay with UPI, debit/credit cards or net-banking. ExpoTrade Live never stores your card details. The plan
             activates only after the server verifies Razorpay's payment signature — a browser redirect alone never
             unlocks access.
           </CardContent>
@@ -345,7 +345,7 @@ export default function Subscription() {
           </CardHeader>
           <CardContent className="text-sm leading-relaxed text-muted-foreground">
             Plans are fixed-term access with no automatic renewal or auto-debit; buy a new term when you want to renew.
-            If checkout doesn't open, payments may still be in configuration mode — write to support@freshmcalc.com with your account email.
+            If checkout doesn't open, payments may still be in configuration mode — write to support@expotrade.live with your account email.
             {' '}See the <Link to="/pricing" className="font-bold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300">pricing page</Link> for a full feature comparison.
           </CardContent>
         </Card>

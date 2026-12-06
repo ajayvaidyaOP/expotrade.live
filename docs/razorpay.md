@@ -1,6 +1,6 @@
 # Razorpay subscriptions — how checkout works
 
-FreshmCalc uses **server-created orders + server-side signature verification**.
+ExpoTrade Live uses **server-created orders + server-side signature verification**.
 Secrets never reach the browser, and a plan is unlocked only when Razorpay's
 HMAC signature is verified on the backend. Each order buys a fixed access term; renewal is a separate manual purchase, not an automatic Razorpay subscription charge.
 

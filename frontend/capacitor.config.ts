@@ -14,7 +14,7 @@ const serverUrl = process.env.CAP_SERVER_URL;
 
 const config: CapacitorConfig = {
   appId: 'com.freshmcalc.app',
-  appName: 'Expotrade Live',
+  appName: 'ExpoTrade Live',
   webDir: 'dist',
   android: {
     allowMixedContent: false,

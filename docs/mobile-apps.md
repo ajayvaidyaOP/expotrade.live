@@ -1,6 +1,6 @@
-# FreshmCalc on mobile — Play Store, App Store and installable web app
+# ExpoTrade Live on mobile — Play Store, App Store and installable web app
 
-FreshmCalc ships as **one React codebase** in three wrappers:
+ExpoTrade Live ships as **one React codebase** in three wrappers:
 
 | Wrapper | What it is | Status |
 |---|---|---|
@@ -25,7 +25,7 @@ frontend/
 ├── public/offline.html              # friendly offline fallback
 ├── public/icons/                    # 96/192/512 + maskable + apple-touch
 ├── capacitor.config.ts              # appId com.freshmcalc.app
-├── .env.native                      # native builds call https://freshmcalc.com/api/v1
+├── .env.native                      # native builds call https://expotrade.live/api/v1
 ├── assets/                          # icon + splash sources
 ├── android/                         # generated Android Studio project
 ├── ios/                             # generated Xcode project
@@ -38,7 +38,7 @@ images, with the forest-green theme applied to the native status bar.
 
 - `npm run build` → normal web build (`/api/v1` relative).
 - `npm run build:app` → native build (absolute API URL, `--mode native`).
-  The URL comes from `frontend/.env.native` (`https://freshmcalc.com/api/v1`).
+  The URL comes from `frontend/.env.native` (`https://expotrade.live/api/v1`).
   Deploying on another domain? Override it without editing the file (process env
   wins over `.env` files):
   `VITE_API_BASE=https://your-domain.com/api/v1 npm run build:app`
@@ -75,7 +75,7 @@ In Android Studio:
    Never commit it — add `*.jks` / `*.keystore` to `.gitignore`.
 3. Build a **release** `.aab` (Play requires AAB, not APK).
 4. Play Console → **Create app** → fill store listing:
-   - App name: `FreshmCalc — Dubai Rates`
+   - App name: `ExpoTrade Live — Dubai Rates`
    - Short description (≤80 chars), full description, category *Business*
    - App icon 512×512 PNG (use `frontend/public/icons/icon-512.png`)
    - Feature graphic 1024×500 PNG
@@ -133,7 +133,7 @@ Apple review notes that matter for this app:
   inside the app. Our build deliberately hides checkout on iOS and tells users
   to manage the plan on the website. Do **not** add a "Subscribe" button or an
   external payment link inside the iOS build — that gets rejected unless the
-  app qualifies as a “reader app” (it does not: FreshmCalc is a business tool).
+  app qualifies as a “reader app” (it does not: ExpoTrade Live is a business tool).
 - Users who subscribed on the web can sign in and use everything — this is
   allowed for multiplatform services (Guideline 3.1.3(b)).
 - If you later want in-app purchases, use **StoreKit 2 + server-side receipt
@@ -145,7 +145,7 @@ Apple review notes that matter for this app:
 ## 4. One codebase, three builds
 
 ```bash
-# web (Docker / nginx)
+# web (Vite production build; serve dist/ with host Nginx)
 npm run build
 
 # native wrappers
@@ -218,9 +218,9 @@ client's "purchase succeeded" callback alone.
 
 ### You must do in the store consoles
 
-- [ ] Privacy policy URL: `https://freshmcalc.com/privacy`
-- [ ] Terms URL: `https://freshmcalc.com/terms`
-- [ ] Account-deletion URL: `https://freshmcalc.com/delete-account`
+- [ ] Privacy policy URL: `https://expotrade.live/privacy`
+- [ ] Terms URL: `https://expotrade.live/terms`
+- [ ] Account-deletion URL: `https://expotrade.live/delete-account`
 - [ ] Support email **and** a phone number (Play requires both on the listing)
 - [ ] Screenshots without real customer data (use demo mode)
 - [ ] Play **Data safety** + Apple **App Privacy** answers must match

@@ -41,7 +41,7 @@ export const FALLBACK_PLANS = [
   {
     id: 1,
     name: 'Monthly',
-    description: 'Perfect for trying Expotrade Live on live shipments.',
+    description: 'Perfect for trying ExpoTrade Live on live shipments.',
     priceAmount: 49900,
     currency: 'INR',
     billingCycle: 'MONTHLY',

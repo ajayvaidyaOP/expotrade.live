@@ -35,7 +35,7 @@ public class MailService {
             @Value("${spring.mail.port:587}") int port,
             @Value("${spring.mail.username:}") String username,
             @Value("${spring.mail.password:}") String password,
-            @Value("${app.mail.from:no-reply@freshmcalc.com}") String from,
+            @Value("${app.mail.from:no-reply@expotrade.live}") String from,
             @Value("${app.public-url:http://localhost:5173}") String publicUrl,
             @Value("${app.mail.expose-reset-link:false}") boolean exposeResetLink) {
         this.host = host;
@@ -54,11 +54,11 @@ public class MailService {
     /** True when an SMTP server accepted the message. */
     public boolean sendPasswordReset(String to, String resetToken) {
         String link = publicUrl.replaceAll("/+$", "") + "/reset-password?token=" + resetToken;
-        String subject = "Reset your Expotrade Live password";
+        String subject = "Reset your ExpoTrade Live password";
         String body = """
             <div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;max-width:520px;margin:0 auto;padding:28px;color:#132a1f">
-              <h2 style="margin:0 0 8px;color:#17432f">Reset your Expotrade Live password</h2>
-              <p style="margin:0 0 18px;line-height:1.6">We received a request to reset the password for your Expotrade Live account.
+              <h2 style="margin:0 0 8px;color:#17432f">Reset your ExpoTrade Live password</h2>
+              <p style="margin:0 0 18px;line-height:1.6">We received a request to reset the password for your ExpoTrade Live account.
                  This link expires in 30 minutes and can be used once.</p>
               <p style="margin:0 0 22px">
                 <a href="%s" style="display:inline-block;background:#206644;color:#ffffff;text-decoration:none;
@@ -72,7 +72,7 @@ public class MailService {
                 Did not request this? You can safely ignore this email — your password stays unchanged.
               </p>
               <p style="margin:22px 0 0;font-size:12px;color:#8b9a92">
-                Expotrade Live · Live export market rates · India export costing & landed cost
+                ExpoTrade Live · Live export market rates · India export costing & landed cost
               </p>
             </div>
             """.formatted(link, link);

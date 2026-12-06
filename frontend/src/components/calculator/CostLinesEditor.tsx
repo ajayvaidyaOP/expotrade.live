@@ -148,8 +148,9 @@ function CostRow({
 }) {
   const isPercent = line.mode === 'percent';
   const value = isPercent ? line.percent ?? 0 : line.amount ?? 0;
-  const lineIsDest = isDestLine(line.currency, destCurrency);
-  const suffix = isPercent ? '%' : lineIsDest ? destCurrency : line.currency === 'INR' ? '₹' : line.currency;
+  const currency = line.currency || 'INR';
+  const lineIsDest = isDestLine(currency, destCurrency);
+  const suffix = isPercent ? '%' : lineIsDest ? destCurrency : currency === 'INR' ? '₹' : currency;
   const basisLabels: Record<CostBasis, string> = {
     shipment: 'per shipment',
     container: 'per container',

@@ -25,8 +25,8 @@ import { cn } from '@/lib/utils';
 import { PortChargesManager } from '@/components/admin/PortChargesManager';
 
 const portSchema = z.object({
-  countryId: z.coerce.number().min(1, 'Select a country'),
-  cityId: z.coerce.number().min(1, 'Select a city'),
+  countryId: z.coerce.number<number>().min(1, 'Select a country'),
+  cityId: z.coerce.number<number>().min(1, 'Select a city'),
   name: z.string().min(1, 'Port name is required'),
   unlocode: z.string().min(1, 'UN/LOCODE is required'),
   portType: z.enum(['ORIGIN', 'DESTINATION', 'BOTH']),
@@ -35,9 +35,9 @@ const portSchema = z.object({
 });
 
 const routeSchema = z.object({
-  originPortId: z.coerce.number().min(1, 'Select an origin port'),
-  destinationPortId: z.coerce.number().min(1, 'Select a destination port'),
-  transitTimeDays: z.coerce.number().int().positive('Enter a valid transit time'),
+  originPortId: z.coerce.number<number>().min(1, 'Select an origin port'),
+  destinationPortId: z.coerce.number<number>().min(1, 'Select a destination port'),
+  transitTimeDays: z.coerce.number<number>().int().positive('Enter a valid transit time'),
   transitTimeSource: z.string().optional(),
   operational: z.boolean(),
 }).refine((data) => data.originPortId !== data.destinationPortId, {
@@ -46,9 +46,9 @@ const routeSchema = z.object({
 });
 
 const quoteSchema = z.object({
-  routeId: z.coerce.number().min(1, 'Select a route'),
+  routeId: z.coerce.number<number>().min(1, 'Select a route'),
   containerType: z.string().min(1),
-  amount: z.coerce.number().positive('Amount must be greater than 0'),
+  amount: z.coerce.number<number>().positive('Amount must be greater than 0'),
   currency: z.string().min(1),
   source: z.string().optional(),
 });

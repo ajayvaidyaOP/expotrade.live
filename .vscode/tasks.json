@@ -2,76 +2,39 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "DB: Start PostgreSQL (Docker)",
+      "label": "Frontend: npm ci",
       "type": "shell",
-      "command": "docker compose -f infrastructure/docker-compose.yml up -d postgres",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
+      "command": "npm ci",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
       "problemMatcher": []
     },
     {
-      "label": "Frontend: npm install",
-      "type": "shell",
-      "command": "npm install",
-      "options": {
-        "cwd": "${workspaceFolder}/frontend"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Frontend: npm run dev (port 5173)",
+      "label": "Frontend: dev server (5173)",
       "type": "shell",
       "command": "npm run dev",
-      "options": {
-        "cwd": "${workspaceFolder}/frontend"
-      },
+      "options": { "cwd": "${workspaceFolder}/frontend" },
       "isBackground": true,
       "problemMatcher": []
     },
     {
-      "label": "Full stack: Docker Compose up (build)",
+      "label": "Frontend: production build",
       "type": "shell",
-      "command": "docker compose up --build -d",
-      "options": {
-        "cwd": "${workspaceFolder}/infrastructure"
-      },
+      "command": "npm run build",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
       "problemMatcher": []
     },
     {
-      "label": "Full stack: Docker Compose down",
-      "type": "shell",
-      "command": "docker compose down",
-      "options": {
-        "cwd": "${workspaceFolder}/infrastructure"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Frontend: tests (costing engine)",
+      "label": "Frontend: unit tests",
       "type": "shell",
       "command": "npm test",
-      "options": {
-        "cwd": "${workspaceFolder}/frontend"
-      },
+      "options": { "cwd": "${workspaceFolder}/frontend" },
       "problemMatcher": []
     },
     {
-      "label": "Mobile: sync Android (build + cap sync)",
+      "label": "Backend: Gradle tests (local MySQL required)",
       "type": "shell",
-      "command": "npm run build:app && npx cap sync android",
-      "options": {
-        "cwd": "${workspaceFolder}/frontend"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Mobile: sync iOS (build + cap sync)",
-      "type": "shell",
-      "command": "npm run build:app && npx cap sync ios",
-      "options": {
-        "cwd": "${workspaceFolder}/frontend"
-      },
+      "command": "./gradlew test",
+      "options": { "cwd": "${workspaceFolder}/backend" },
       "problemMatcher": []
     }
   ]

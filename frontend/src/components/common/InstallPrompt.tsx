@@ -83,7 +83,7 @@ export function InstallPrompt({ className }: { className?: string }) {
         className
       )}
       role="region"
-      aria-label="Install Expotrade Live"
+      aria-label="Install ExpoTrade Live"
     >
       <img
         src="/icons/icon-192.png"
@@ -94,7 +94,7 @@ export function InstallPrompt({ className }: { className?: string }) {
       />
       <div className="min-w-0 flex-1">
         <p className="font-display text-[14.5px] font-bold leading-snug">
-          {mode === 'ios' ? 'Add Expotrade Live to your Home Screen' : 'Install the Expotrade Live app'}
+          {mode === 'ios' ? 'Add ExpoTrade Live to your Home Screen' : 'Install the ExpoTrade Live app'}
         </p>
         {mode === 'ios' ? (
           <p className="mt-0.5 flex flex-wrap items-center gap-1 text-[12px] leading-relaxed text-muted-foreground">

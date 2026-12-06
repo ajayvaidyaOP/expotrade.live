@@ -1,17 +1,6 @@
-#!/bin/bash
-# Renew Let's Encrypt certificates and reload nginx. Safe to run daily:
-# certbot exits without touching anything when renewal is not due yet.
-#
-#   crontab -e
-#   15 3 * * * cd /opt/freshmcalc/infrastructure && ./scripts/renew-certs.sh >> /var/log/freshmcalc-tls.log 2>&1
+#!/usr/bin/env bash
+# Renew certificates using host certbot; reload the existing Nginx only when
+# certbot successfully deploys a renewed cert. Does not restart other services.
 set -euo pipefail
-
-HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-cd "${HERE}/.."
-
-docker compose --profile tls run --rm certbot renew --webroot -w /var/www/certbot
-
-if docker compose ps --status running --services | grep -qx nginx; then
-  docker compose exec -T nginx nginx -s reload
-  echo "nginx reloaded"
-fi
+command -v certbot >/dev/null || { echo "certbot is required." >&2; exit 1; }
+certbot renew --deploy-hook 'nginx -t && systemctl reload nginx'

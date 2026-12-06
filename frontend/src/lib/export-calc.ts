@@ -1,5 +1,5 @@
 /**
- * Expotrade Live export-costing engine (India → any destination market).
+ * ExpoTrade Live export-costing engine (India → any destination market).
  *
  * One place for every number the app shows, so the live estimate and the
  * saved cost sheet can never disagree. Mirrors the backend formula

@@ -69,7 +69,7 @@ The zip contains the full updated file. If you changed your own copy, apply only
   `if (DocumentOrderService.isDocumentPayment(payment)) { documentOrderService.onPaid(payment); return ...; }`
 * in `reconcileRefunded`, after saving REFUNDED: `if (DocumentOrderService.isDocumentPayment(payment)) { documentOrderService.onRefunded(payment); return; }`
 
-Optional: add `app.support.email: ${SUPPORT_EMAIL:support@freshmcalc.com}` to application.yml (a default is built in).
+Optional: add `app.support.email: ${SUPPORT_EMAIL:support@expotrade.live}` to application.yml (a default is built in).
 
 ## Not included yet
 * **File uploads** (PAN, Aadhaar, cancelled cheque). The form collects typed details only; support asks for scans by

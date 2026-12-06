@@ -104,6 +104,6 @@ export function apiError(err: any, fallback = 'Something went wrong. Please try 
   }
   // Plain JS errors (e.g. "payment window could not load") — use their message.
   if (!err?.isAxiosError && err instanceof Error && err.message) return err.message;
-  if (isServerUnreachable(err)) return 'Cannot reach the Expotrade Live server. Please make sure the backend is running.';
+  if (isServerUnreachable(err)) return 'Cannot reach the ExpoTrade Live server. Please make sure the backend is running.';
   return fallback;
 }

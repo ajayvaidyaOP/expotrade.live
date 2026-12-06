@@ -1,0 +1,26 @@
+[Unit]
+Description=ExpoTrade Live Spring Boot API
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=expotrade-live
+Group=expotrade-live
+WorkingDirectory=/opt/expotrade-live
+EnvironmentFile=/etc/expotrade-live/expotrade-live.env
+Environment=SPRING_PROFILES_ACTIVE=prod
+Environment=SERVER_PORT=8084
+ExecStart=/usr/bin/java -XX:+UseG1GC -XX:MaxRAMPercentage=70 -jar /opt/expotrade-live/app.jar
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/expotrade-live /var/log/expotrade-live
+
+[Install]
+WantedBy=multi-user.target

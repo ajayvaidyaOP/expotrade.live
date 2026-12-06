@@ -72,7 +72,7 @@ export function Navbar({ user, onMenuClick }: NavbarProps) {
         {/* Tablet/desktop: page title */}
         <div className="hidden min-w-0 md:block">
           <h2 className="truncate font-display text-[17px] font-bold leading-tight">
-            {PAGE_TITLES[location.pathname] || 'Expotrade Live'}
+            {PAGE_TITLES[location.pathname] || 'ExpoTrade Live'}
           </h2>
           <p className="hidden items-center gap-1 text-xs text-muted-foreground lg:flex">
             <MapPin className="h-3 w-3 text-brand-600 dark:text-brand-400" />

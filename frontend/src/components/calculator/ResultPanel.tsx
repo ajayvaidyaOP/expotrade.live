@@ -194,6 +194,7 @@ export function ResultPanel({ result, saving, actionsEnabled = true, onSave, onP
                           label="Goods purchased in India"
                           aed={result.purchaseAed}
                           inr={result.purchaseInr}
+                          currency={cur}
                         />
                       )}
                       {lines.map((line) => (

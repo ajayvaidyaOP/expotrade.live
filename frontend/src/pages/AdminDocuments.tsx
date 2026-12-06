@@ -39,7 +39,7 @@ export default function AdminDocuments() {
   const [error, setError] = React.useState('');
 
   const keyOf = (label: string, used: Set<string>) => {
-    let base = label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 50) || 'field';
+    const base = label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 50) || 'field';
     let k = base, i = 2;
     while (used.has(k)) k = `${base}_${i++}`;
     used.add(k);

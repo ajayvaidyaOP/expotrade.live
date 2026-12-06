@@ -31,7 +31,7 @@ describe('demo mode vs real auth', () => {
 
   it('setAuth (real login) ends demo mode and keeps the backend role', () => {
     enableDemo(); // leftover flag from an earlier "Explore live demo" tap
-    setAuth('real-jwt', { email: 'admin@freshmcalc.com', role: 'ADMIN', status: 'ACTIVE' });
+    setAuth('real-jwt', { email: 'admin@expotrade.live', role: 'ADMIN', status: 'ACTIVE' });
     expect(isDemoMode()).toBe(false);
     expect(getAuth().token).toBe('real-jwt');
     expect(getAuth().user.role).toBe('ADMIN');
@@ -49,6 +49,6 @@ describe('demo mode vs real auth', () => {
     enableDemo('ADMIN');
     expect(isDemoMode()).toBe(true);
     expect(getAuth().user.role).toBe('ADMIN');
-    expect(getAuth().user.email).toBe('demo@freshmcalc.com');
+    expect(getAuth().user.email).toBe('demo@expotrade.live');
   });
 });

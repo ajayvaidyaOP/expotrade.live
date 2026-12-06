@@ -30,7 +30,7 @@ export default function GetApp() {
   return (
     <div className="mx-auto max-w-4xl space-y-5 sm:space-y-6">
       <PageHeader
-        eyebrow="Expotrade Live app"
+        eyebrow="ExpoTrade Live app"
         title="Carry every produce market in your pocket"
         description="Rates, costing and quotations on your phone — without opening a laptop at the mandi."
       />
@@ -43,14 +43,14 @@ export default function GetApp() {
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
           <img
             src="/icons/icon-192.png"
-            alt="Expotrade Live app icon"
+            alt="ExpoTrade Live app icon"
             width={88}
             height={88}
             className="h-[88px] w-[88px] shrink-0 rounded-3xl shadow-lift ring-1 ring-white/20"
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-display text-xl font-extrabold sm:text-2xl">Expotrade Live</h2>
+              <h2 className="font-display text-xl font-extrabold sm:text-2xl">ExpoTrade Live</h2>
               <Badge className="border-lime-300/30 bg-lime-400/15 text-lime-200">
                 {native ? 'App build' : installed ? 'Installed' : 'Free to install'}
               </Badge>
@@ -86,14 +86,14 @@ export default function GetApp() {
           icon={Apple}
           title="iPhone / iPad"
           status="Add to Home Screen"
-          body="Open freshmcalc.com in Safari → Share → Add to Home Screen. The App Store listing ships the identical interface."
+          body="Open expotrade.live in Safari → Share → Add to Home Screen. The App Store listing ships the identical interface."
           tone="ready"
         />
         <PlatformCard
           icon={Monitor}
           title="Desktop"
           status="Install from browser"
-          body="Chrome and Edge can install Expotrade Live as a desktop window — handy for quotation work at the office."
+          body="Chrome and Edge can install ExpoTrade Live as a desktop window — handy for quotation work at the office."
           tone="ready"
         />
       </div>
@@ -116,7 +116,7 @@ export default function GetApp() {
               </Link>
             </Button>
             <Button asChild variant="ghost" size="sm">
-              <a href="mailto:support@freshmcalc.com?subject=Expotrade%20Live%20app">
+              <a href="mailto:support@expotrade.live?subject=Expotrade%20Live%20app">
                 Ask about the app <Share className="h-3.5 w-3.5" />
               </a>
             </Button>

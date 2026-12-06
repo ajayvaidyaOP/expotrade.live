@@ -231,7 +231,7 @@ export default function Rates() {
           <EmptyState
             icon={CircleAlert}
             title="Could not load market rates"
-            description="The Expotrade Live server didn't respond. This can happen if the backend is starting up — please retry."
+            description="The ExpoTrade Live server didn't respond. This can happen if the backend is starting up — please retry."
             action={
               <Button onClick={() => refetch()}>
                 <RefreshCcw className="h-4 w-4" /> Retry

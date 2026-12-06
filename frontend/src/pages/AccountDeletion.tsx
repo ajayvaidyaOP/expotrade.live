@@ -29,7 +29,7 @@ export default function AccountDeletion() {
         <div>
           <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Delete your account</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            For the Expotrade Live Android app, iPhone app and freshmcalc.com.
+            For the ExpoTrade Live Android app, iPhone app and expotrade.live.
           </p>
         </div>
       </div>
@@ -41,7 +41,7 @@ export default function AccountDeletion() {
             <ol className="mt-3 space-y-3 text-[14.5px] text-muted-foreground">
               <li className="flex gap-3">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-[12px] font-extrabold text-brand-800 dark:bg-brand-900 dark:text-brand-200">1</span>
-                <span className="flex items-center gap-1.5"><LogIn className="h-4 w-4" /> Sign in to your Expotrade Live account.</span>
+                <span className="flex items-center gap-1.5"><LogIn className="h-4 w-4" /> Sign in to your ExpoTrade Live account.</span>
               </li>
               <li className="flex gap-3">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-[12px] font-extrabold text-brand-800 dark:bg-brand-900 dark:text-brand-200">2</span>
@@ -66,7 +66,7 @@ export default function AccountDeletion() {
             </ul>
             <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
               Payment records are kept in anonymised form for the period required by applicable tax/accounting law.
-              Card details are never stored by Expotrade Live — they stay with Razorpay.
+              Card details are never stored by ExpoTrade Live — they stay with Razorpay.
             </p>
           </section>
 
@@ -78,8 +78,8 @@ export default function AccountDeletion() {
             </p>
             <p className="mt-2 flex items-center gap-2 text-[14.5px]">
               <Mail className="h-4 w-4 text-brand-600 dark:text-brand-400" />
-              <a href="mailto:support@freshmcalc.com?subject=Delete%20my%20Expotrade%20Live%20account" className="font-semibold underline underline-offset-4">
-                support@freshmcalc.com
+              <a href="mailto:support@expotrade.live?subject=Delete%20my%20Expotrade%20Live%20account" className="font-semibold underline underline-offset-4">
+                support@expotrade.live
               </a>
             </p>
           </section>

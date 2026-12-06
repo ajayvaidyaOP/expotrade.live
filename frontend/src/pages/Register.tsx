@@ -55,7 +55,7 @@ export default function Register() {
         country: data.country,
         city: data.city,
       });
-      toast({ title: 'Account created!', description: 'Welcome to Expotrade Live. Choose a plan to unlock live market rates.', variant: 'success' });
+      toast({ title: 'Account created!', description: 'Welcome to ExpoTrade Live. Choose a plan to unlock live market rates.', variant: 'success' });
       navigate(res.role === 'ADMIN' ? '/admin' : '/dashboard');
     } catch (e: any) {
       setError(apiError(e, 'Registration failed. Please try again.'));
